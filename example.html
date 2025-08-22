@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Widget Example</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+</head>
+<body>
+    <h1>Embedded Widget Example</h1>
+    
+    <div id="widget-container-1"></div>
+    <div id="widget-container-2"></div>
+    
+    <script src="./dist/my-widget.umd.js"></script>
+    <script>
+        // Initialize widget in specific container
+        const widget1 = MyReactWidget.init({
+            container: document.getElementById('widget-container-1'),
+            title: 'Custom Widget 1',
+            message: 'This is embedded in a specific container!'
+        });
+
+        // Initialize with auto-created container
+        const widget2 = MyReactWidget.init({
+            title: 'Custom Widget 2',
+            message: 'This has an auto-created container!',
+            onButtonClick: function() {
+                alert('Button clicked from widget 2!');
+            }
+        });
+
+        // Update widget after 3 seconds
+        setTimeout(() => {
+            widget2.update({
+                message: 'Widget updated dynamically!',
+                title: 'Updated Widget'
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
